@@ -1,92 +1,79 @@
-const teams = document.querySelectorAll('input');
-const scores = document.querySelectorAll('strong');
-const buttons = document.querySelectorAll('.point');
-const undo = document.querySelector('#undo');
-const rallies = [];
+const court = document.querySelector('#court');
+const role = document.querySelector('#role');
+const before = document.querySelector('#before');
+const after = document.querySelector('#after');
+const names = ['С', 'Д1', 'Ц1', 'Д', 'Д2', 'Ц2'];
 
-// 0 — розыгрыш выиграла первая команда, 1 — вторая.
-function showScore() {
-  let points = [0, 0];
-  const sets = [0, 0];
-  let winner = -1;
+// Координаты центров зон в процентах от ширины и высоты площадки.
+const zones = {
+  1: [83, 74], 2: [83, 22], 3: [50, 22],
+  4: [17, 22], 5: [17, 74], 6: [50, 74]
+};
 
-  rallies.forEach(team => {
-    points[team]++;
-    const limit = sets[0] + sets[1] === 2 ? 15 : 25;
-    const opponent = 1 - team;
+let step = 0;
+let attack = false;
 
-    if (points[team] >= limit && points[team] - points[opponent] >= 2) {
-      sets[team]++;
-      if (sets[team] === 2) {
-        winner = team;
+function draw() {
+  document.querySelector('#step').textContent = 'Расстановка ' + (step + 1) + ' из 6';
+  before.classList.toggle('active', !attack);
+  after.classList.toggle('active', attack);
+
+  names.forEach((name, i) => {
+    const player = court.querySelectorAll('button')[i];
+    // При каждом переходе номер зоны уменьшается, после 1 идёт 6.
+    const zone = (i - step + 6) % 6 + 1;
+    const front = zone >= 2 && zone <= 4;
+    let place = zones[zone];
+    let hint = 'На приёме сохраняй порядок до удара подающего. Следующая зона при переходе — ' + (zone === 1 ? 6 : zone - 1) + '.';
+
+    if (attack) {
+      if (name === 'С') {
+        place = [66, 12];
+        hint = 'Если первый мяч принял партнёр, выходи к сетке между зонами 2 и 3 для второй передачи.';
+      } else if (name === 'Д') {
+        place = front ? [87, 28] : zones[1];
+        hint = front ? 'Готовься атаковать справа из зоны 2.' : 'Готовься атаковать из зоны 1 с разбега за трёхметровой линией.';
+      } else if (name === 'Д1' || name === 'Д2') {
+        place = front ? zones[4] : zones[6];
+        hint = front ? 'После приёма откройся для атаки слева в зоне 4.' : 'Займи зону 6. Для атаки с задней линии отталкивайся за трёхметровой линией.';
       } else {
-        points = [0, 0];
+        place = front ? [43, 24] : zones[5];
+        hint = front ? 'Выходи к центру сетки в зону 3 для быстрой атаки.' : 'Сместись в зону 5 для страховки партнёров.';
       }
     }
-  });
 
-  scores[0].textContent = points[0];
-  scores[1].textContent = points[1];
-  document.querySelector('#sets').textContent = 'По партиям ' + sets[0] + ' : ' + sets[1];
-  const status = document.querySelector('#status');
-  if (winner === -1) {
-    status.textContent = 'Партия ' + (sets[0] + sets[1] + 1);
-  } else {
-    status.textContent = 'Победа — ' + teams[winner].value;
-  }
-  undo.disabled = rallies.length === 0;
-  buttons.forEach(button => {
-    button.disabled = winner !== -1;
+    player.style.left = place[0] + '%';
+    player.style.top = place[1] + '%';
+    player.classList.toggle('chosen', i === role.selectedIndex);
+    if (i === role.selectedIndex) {
+      const line = front ? 'передняя' : 'задняя';
+      document.querySelector('#position').textContent = 'Старт в зоне ' + zone + ' · ' + line + ' линия';
+      document.querySelector('#hint').textContent = hint;
+    }
   });
 }
 
-buttons.forEach((button, index) => {
+names.forEach((name, i) => {
+  const button = document.createElement('button');
+  button.textContent = name;
+  button.title = role.options[i].textContent;
   button.addEventListener('click', () => {
-    rallies.push(index);
-    showScore();
+    role.selectedIndex = i;
+    draw();
   });
+  court.append(button);
 });
 
-teams.forEach(team => {
-  team.addEventListener('change', () => {
-    team.value = team.value.trim() || team.defaultValue;
-    showScore();
-  });
-});
-
-undo.addEventListener('click', () => {
-  rallies.pop();
-  showScore();
-});
-
-document.querySelector('#reset').addEventListener('click', () => {
-  if (confirm('Сбросить счёт и начать новый матч?')) {
-    rallies.length = 0;
-    showScore();
-  }
-});
-
-showScore();
-
-const weather = document.querySelector('#weather');
-const refresh = document.querySelector('#refresh');
-
-async function loadWeather() {
-  refresh.disabled = true;
-  weather.textContent = 'Загружаем погоду…';
-  try {
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62'
-      + '&current=temperature_2m,wind_speed_10m,precipitation&wind_speed_unit=ms';
-    const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (!response.ok) throw new Error('Ошибка ' + response.status);
-    const data = await response.json();
-    const now = data.current;
-    weather.textContent = `Москва · ${now.temperature_2m} °C · Ветер ${now.wind_speed_10m} м/с · Осадки ${now.precipitation} мм`;
-  } catch (error) {
-    weather.textContent = 'Не удалось загрузить погоду. Попробуйте ещё раз.';
-  }
-  refresh.disabled = false;
+function changeStep(direction) {
+  step = (step + direction + 6) % 6;
+  attack = false;
+  draw();
 }
 
-refresh.addEventListener('click', loadWeather);
-loadWeather();
+role.addEventListener('change', draw);
+before.addEventListener('click', () => { attack = false; draw(); });
+after.addEventListener('click', () => { attack = true; draw(); });
+document.querySelector('#prev').addEventListener('click', () => changeStep(-1));
+document.querySelector('#next').addEventListener('click', () => changeStep(1));
+document.querySelector('#rotate').addEventListener('click', () => changeStep(1));
+draw();

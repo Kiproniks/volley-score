@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Волейбол | Табло матча</title>
+  <title>Волейбол | Расстановка 5–1</title>
   <link rel="icon" href="volley.svg">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -11,33 +11,57 @@
 <body>
   <main>
     <header>
-      <h1>Волейбол</h1>
       <img src="volley.svg" alt="">
+      <b>Волейбол</b>
+      <a href="score.html">Табло матча ↗</a>
     </header>
-    <h2 id="status" aria-live="polite">Партия 1</h2>
-    <div class="board">
+    <h1>Расстановка 5–1</h1>
+    <p>Один связующий ведёт игру во всех шести расстановках. Выбери игрока и проследи за ним на площадке.</p>
+    <div class="layout">
+      <div class="field">
+        <div class="net">СЕТКА</div>
+        <div id="court">
+          <span>4</span><span>3</span><span>2</span>
+          <span>5</span><span>6</span><span>1</span>
+        </div>
+      </div>
       <section>
-        <input aria-label="Первая команда" value="Соколы" maxlength="16">
-        <strong>0</strong>
-        <button class="point">+1 очко</button>
-      </section>
-      <section>
-        <input aria-label="Вторая команда" value="Тигры" maxlength="16">
-        <strong>0</strong>
-        <button class="point">+1 очко</button>
+        <div class="controls">
+          <button id="prev" aria-label="Предыдущая расстановка">←</button>
+          <b id="step"></b>
+          <button id="next" aria-label="Следующая расстановка">→</button>
+        </div>
+        <div class="modes">
+          <button id="before">До подачи</button>
+          <button id="after">После подачи</button>
+        </div>
+        <label for="role">Мой игрок</label>
+        <select id="role">
+          <option>Связующий</option>
+          <option>Доигровщик 1</option>
+          <option>Центральный 1</option>
+          <option>Диагональный</option>
+          <option>Доигровщик 2</option>
+          <option>Центральный 2</option>
+        </select>
+        <div aria-live="polite">
+          <h2 id="position"></h2>
+          <p id="hint"></p>
+        </div>
+        <button id="rotate">Переход по часовой стрелке ↻</button>
       </section>
     </div>
-    <p id="sets">По партиям 0 : 0</p>
-    <div class="actions">
-      <button id="undo">Отменить очко</button>
-      <button id="reset">Новый матч</button>
-    </div>
-    <p>Игра до двух побед. Партии до 25 очков, третья до 15. Для победы нужен отрыв в два очка.</p>
-    <footer>
-      <span id="weather" role="status">Загружаем погоду…</span>
-      <button id="refresh">Обновить</button>
-      <a href="https://open-meteo.com/">Open-Meteo</a>
-    </footer>
+    <details open>
+      <summary>Когда делать переход?</summary>
+      <p>Если принимали подачу и выиграли розыгрыш, все переходят на одну позицию по кругу <b>2 → 1 → 6 → 5 → 4 → 3 → 2</b>. Из зоны 2 игрок идёт подавать. Если выиграли на своей подаче, оставайтесь в той же расстановке.</p>
+    </details>
+    <details>
+      <summary>Как читать схему?</summary>
+      <p>С — связующий, Д — диагональный, Д1 и Д2 — доигровщики, Ц1 и Ц2 — центральные блокирующие. Выбранный игрок отмечен оранжевым. Цифры на площадке обозначают зоны. Смотрим со своей стороны на сетку.</p>
+      <p>До удара соперника по мячу сохраняйте порядок игроков на приёме. Ближний к сетке ряд — 4, 3, 2. За ними соответственно стоят 5, 6, 1. Схема показывает порядок, точные расстояния могут меняться.</p>
+      <p>После удара можно перемещаться. Здесь показан один вариант выхода в атаку после хорошего приёма без замен либеро. Игрок задней линии остаётся задним до перехода, даже если вышел к сетке. Он не может блокировать.</p>
+      <a href="https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf#page=27">Правила FIVB, разделы 7.4–7.6</a>
+    </details>
   </main>
 </body>
 </html>
