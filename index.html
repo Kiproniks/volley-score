@@ -3,65 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Волейбол | Расстановка 5–1</title>
-  <link rel="icon" href="volley.svg">
+  <title>Волейбол — расстановка 5–1</title>
+  <link rel="icon" href="ball.png">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main>
-    <header>
-      <img src="volley.svg" alt="">
-      <b>Волейбол</b>
-      <a href="score.html">Табло матча ↗</a>
-    </header>
-    <h1>Расстановка 5–1</h1>
-    <p>Один связующий ведёт игру во всех шести расстановках. Выбери игрока и проследи за ним на площадке.</p>
-    <div class="layout">
-      <div class="field">
-        <div class="net">СЕТКА</div>
-        <div id="court">
-          <span>4</span><span>3</span><span>2</span>
-          <span>5</span><span>6</span><span>1</span>
-        </div>
-      </div>
-      <section>
-        <div class="controls">
-          <button id="prev" aria-label="Предыдущая расстановка">←</button>
-          <b id="step"></b>
-          <button id="next" aria-label="Следующая расстановка">→</button>
-        </div>
-        <div class="modes">
-          <button id="before">До подачи</button>
-          <button id="after">После подачи</button>
-        </div>
-        <label for="role">Мой игрок</label>
-        <select id="role">
-          <option>Связующий</option>
-          <option>Доигровщик 1</option>
-          <option>Центральный 1</option>
-          <option>Диагональный</option>
-          <option>Доигровщик 2</option>
-          <option>Центральный 2</option>
-        </select>
-        <div aria-live="polite">
-          <h2 id="position"></h2>
-          <p id="hint"></p>
-        </div>
-        <button id="rotate">Переход по часовой стрелке ↻</button>
-      </section>
+    <h1><img src="ball.png" alt="">Расстановка 5–1</h1>
+    <p>Выбери игрока и нажми «Переход», чтобы увидеть его следующую зону.</p>
+    <div class="net">Сетка</div>
+    <div class="court">
+      <button>4<span></span></button>
+      <button>3<span></span></button>
+      <button>2<span></span></button>
+      <button>5<span></span></button>
+      <button>6<span></span></button>
+      <button>1<span></span></button>
     </div>
-    <details open>
-      <summary>Когда делать переход?</summary>
-      <p>Если принимали подачу и выиграли розыгрыш, все переходят на одну позицию по кругу <b>2 → 1 → 6 → 5 → 4 → 3 → 2</b>. Из зоны 2 игрок идёт подавать. Если выиграли на своей подаче, оставайтесь в той же расстановке.</p>
-    </details>
-    <details>
-      <summary>Как читать схему?</summary>
-      <p>С — связующий, Д — диагональный, Д1 и Д2 — доигровщики, Ц1 и Ц2 — центральные блокирующие. Выбранный игрок отмечен оранжевым. Цифры на площадке обозначают зоны. Смотрим со своей стороны на сетку.</p>
-      <p>До удара соперника по мячу сохраняйте порядок игроков на приёме. Ближний к сетке ряд — 4, 3, 2. За ними соответственно стоят 5, 6, 1. Схема показывает порядок, точные расстояния могут меняться.</p>
-      <p>После удара можно перемещаться. Здесь показан один вариант выхода в атаку после хорошего приёма без замен либеро. Игрок задней линии остаётся задним до перехода, даже если вышел к сетке. Он не может блокировать.</p>
-      <a href="https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf#page=27">Правила FIVB, разделы 7.4–7.6</a>
-    </details>
+    <div class="controls">
+      <button id="back">← Назад</button>
+      <b id="step"></b>
+      <button id="next">Переход →</button>
+    </div>
+    <section aria-live="polite">
+      <h2></h2>
+      <p id="hint"></p>
+    </section>
+    <footer>
+      Переход по часовой стрелке делают, когда команда выигрывает розыгрыш на чужой подаче.
+      <a href="https://volley.ru/assets/files/documents/5929/Официальные%20правила%20волейбола%202025-28.pdf#page=28">Правила ВФВ на русском (PDF)</a>
+    </footer>
   </main>
 </body>
 </html>

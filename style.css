@@ -1,101 +1,58 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #f7f5eb;
-  color: #142342;
-  font: 16px Arial, sans-serif;
+  font: 16px/1.45 Arial, sans-serif;
+  color: #172941;
 }
-main { width: 92%; max-width: 1000px; margin: 18px auto 60px; }
-header, .layout, .controls, .modes {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+main { width: 92%; max-width: 600px; margin: 32px auto; }
+h1, .controls { display: flex; align-items: center; gap: 12px; }
+h1 { margin: 0; font-size: 32px; }
+img { width: 48px; }
+p { margin: 8px 0 18px; }
+.net {
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 5px solid #172941;
+  padding-bottom: 4px;
 }
-header { border-bottom: 2px solid; padding-bottom: 14px; font-size: 22px; }
-img { width: 82px; }
-a { color: inherit; }
-header a { margin-left: auto; font-size: 16px; }
-h1 { margin: 28px 0 8px; font-size: 44px; letter-spacing: -1px; }
-p { line-height: 1.5; margin: 8px 0 20px; }
-.layout { align-items: stretch; gap: 28px; margin: 24px 0; }
-.field {
-  width: 50%;
-  background: #217f78;
-  padding: 14px 5% 26px;
-  border-radius: 20px;
-}
-.net { text-align: center; color: white; letter-spacing: 5px; font-size: 13px; padding-bottom: 9px; }
-#court {
-  position: relative;
-  background: #ffba83;
-  aspect-ratio: 1;
-  border: 3px solid white;
+.court {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: white;
 }
-#court::before {
-  content: "";
-  position: absolute;
-  top: 33.33%;
-  width: 100%;
-  border-top: 3px solid white;
-}
-span { padding: 6px; color: #874724; font-weight: bold; }
-button, select {
+button {
   font: inherit;
   color: inherit;
   cursor: pointer;
-  background: white;
-  border: 1px solid #bec5cf;
-  border-radius: 10px;
-  padding: 12px;
+  border: none;
+  background: #e8f1fb;
 }
-button:hover { background: #ffeadb; }
-#court button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 15%;
+.court button {
   aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
   padding: 0;
-  border-radius: 50%;
-  border: 3px solid white;
-  color: white;
-  background: #142342;
+  font-size: 40px;
   font-weight: bold;
-  box-shadow: 0 3px 0 #14234244;
-  transition: left .45s, top .45s;
 }
-#court .chosen { background: #ff6429; color: #142342; outline: 3px solid #142342; }
-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: white;
-  border: 1px solid #dadbd4;
-  padding: 24px;
-  border-radius: 20px;
-}
-.controls { justify-content: space-between; font-size: 20px; }
-.controls button { padding: 8px 13px; }
-.modes { margin: 20px 0; gap: 6px; }
-.modes button { flex: 1; padding: 12px 4px; }
-.active, .active:hover { background: #142342; color: white; }
-label { margin-bottom: 6px; font-size: 14px; }
-h2 { font-size: 19px; margin: 20px 0 0; }
-#rotate { background: #ff824d; border: 0; font-weight: bold; margin-top: auto; }
-#rotate:hover { background: #ff996c; }
-details { border-top: 1px solid #b6b9b8; padding: 18px 0; }
-summary { cursor: pointer; font-weight: bold; font-size: 19px; }
-
-@media (max-width: 780px) {
-  .layout { flex-direction: column; gap: 12px; }
-  .field { width: 100%; padding: 10px 8% 18px; }
-  section { padding: 14px; }
-  header { gap: 6px; font-size: 17px; }
-  header a { font-size: 14px; }
-  img { width: 48px; }
-  h1 { font-size: 31px; margin-top: 16px; }
-  .controls { font-size: 17px; }
-  .modes { margin: 12px 0; }
-  span { padding: 3px; font-size: 13px; }
+span { display: block; font-size: 16px; margin-top: 6px; }
+button:hover { background: #d4e4f8; }
+.selected, #next { color: white; background: #184db0; }
+.selected:hover, #next:hover { background: #143f90; }
+.controls { justify-content: space-between; margin: 16px 0 22px; }
+.controls button { padding: 11px 16px; border-radius: 6px; }
+h2 { font-size: 20px; margin: 0; }
+section { min-height: 100px; }
+footer { border-top: 1px solid #d5dce5; padding-top: 14px; color: #526074; font-size: 14px; }
+a { display: block; margin-top: 6px; color: #184db0; }
+@media (max-width: 540px) {
+  main { margin: 18px auto; }
+  h1 { font-size: 24px; }
+  img { width: 36px; }
+  .court button { font-size: 27px; }
+  span { font-size: 3.5vw; }
+  .controls button { padding: 11px 9px; }
+  h2 { font-size: 18px; }
 }
