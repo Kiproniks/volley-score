@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Волейбол | Табло матча</title>
+  <link rel="icon" href="volley.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Волейбол</h1>
+      <img src="volley.svg" alt="">
+    </header>
+    <h2 id="status" aria-live="polite">Партия 1</h2>
+    <div class="board">
+      <section>
+        <input aria-label="Первая команда" value="Соколы" maxlength="16">
+        <strong>0</strong>
+        <button class="point">+1 очко</button>
+      </section>
+      <section>
+        <input aria-label="Вторая команда" value="Тигры" maxlength="16">
+        <strong>0</strong>
+        <button class="point">+1 очко</button>
+      </section>
+    </div>
+    <p id="sets">По партиям 0 : 0</p>
+    <div class="actions">
+      <button id="undo">Отменить очко</button>
+      <button id="reset">Новый матч</button>
+    </div>
+    <p>Игра до двух побед. Партии до 25 очков, третья до 15. Для победы нужен отрыв в два очка.</p>
+    <footer>
+      <span id="weather" role="status">Загружаем погоду…</span>
+      <button id="refresh">Обновить</button>
+      <a href="https://open-meteo.com/">Open-Meteo</a>
+    </footer>
+  </main>
+</body>
+</html>
